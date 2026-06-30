@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Quiz App</title>
+    <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+
+    <div class="quiz-container">
+        <div class="progress-container" id="progress-container" style="display: none;">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div id="home-screen" class="screen active">
+            <h1>BrainFlex Quiz</h1>
+            <p>Put your knowledge to the test! Answer the following multiple-choice questions and see how well you score.</p>
+            <button id="start-btn" class="btn">Start Quiz</button>
+        </div>
+
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <span id="question-counter">Question 1 of 5</span>
+            </div>
+            
+            <h2 id="question-text">Question text goes here?</h2>
+            
+            <div id="options-container" class="options-container">
+                </div>
+            
+            <button id="next-btn" class="btn" disabled>Next Question</button>
+        </div>
+
+        <div id="result-screen" class="screen">
+            <h2>Quiz Completed!</h2>
+            <div class="result-score">
+                <p>You scored <span id="correct-answers">0</span> out of <span id="total-questions">0</span></p>
+                <h1 id="percentage">0%</h1>
+            </div>
+            <p id="performance-message">Great effort!</p>
+            <button id="restart-btn" class="btn">Restart Quiz</button>
+        </div>
+    </div>
+
+    <script src="quiz.js"></script>
+</body>
+</html>

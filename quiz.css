@@ -1,0 +1,197 @@
+/* --- Global Styles & Reset --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* --- Centered Quiz Card --- */
+.quiz-container {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 550px;
+    padding: 30px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* --- Screen Toggling & Animations --- */
+.screen {
+    display: none;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.screen.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Progress Bar --- */
+.progress-container {
+    width: 100%;
+    height: 6px;
+    background-color: #e0e0e0;
+    border-radius: 3px;
+    margin-bottom: 25px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+/* --- Typography --- */
+h1 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 2rem;
+    text-align: center;
+}
+
+h2 {
+    color: #444;
+    margin-bottom: 20px;
+    font-size: 1.35rem;
+    line-height: 1.4;
+}
+
+p {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+#quiz-screen h2 {
+    text-align: left;
+}
+
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: #764ba2;
+    font-size: 0.9rem;
+}
+
+/* --- Options Layout --- */
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.option {
+    background-color: #f8f9fa;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.option:hover:not([disabled]) {
+    background-color: #edf2f7;
+    border-color: #cbd5e0;
+}
+
+/* Selected State */
+.option.selected {
+    border-color: #667eea;
+    background-color: #ebf8ff;
+    font-weight: 600;
+}
+
+/* Feedback States (Bonus Feature) */
+.option.correct {
+    background-color: #c6f6d5 !important;
+    border-color: #38a169 !important;
+    color: #22543d;
+}
+
+.option.incorrect {
+    background-color: #fed7d7 !important;
+    border-color: #e53e3e !important;
+    color: #742a2a;
+}
+
+.option[disabled] {
+    cursor: not-allowed;
+}
+
+/* --- General Buttons --- */
+.btn {
+    display: block;
+    width: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.1s ease;
+}
+
+.btn:hover:not([disabled]) {
+    opacity: 0.9;
+}
+
+.btn:active:not([disabled]) {
+    transform: scale(0.98);
+}
+
+.btn[disabled] {
+    background: #cbd5e0;
+    color: #a0aec0;
+    cursor: not-allowed;
+}
+
+/* --- Results Styling --- */
+.result-score {
+    background-color: #f7fafc;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.result-score p {
+    margin-bottom: 5px;
+}
+
+#percentage {
+    font-size: 3rem;
+    color: #764ba2;
+    margin-top: 5px;
+}
+
+#performance-message {
+    font-weight: 600;
+    color: #4a5568;
+}
